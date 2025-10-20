@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Grafik Suhu & Kelembapan</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h2>Monitoring Suhu, Kelembapan & Status</h2>
+  <canvas id="chart" width="800" height="400"></canvas>
+
+  <script>
+    // === Ganti dengan ID spreadsheet-mu ===
+    const SPREADSHEET_ID = "SPREADSHEET_ID";
+    const SHEET_NAME = "Sheet1"; // nama sheet
+
+    async function fetchData() {
+      const url = `https://docs.google.com/spreadsheets/d/e/2PACX-1vR3frl62QoptGee9Xcs-_BYms9M5yxezNPHU8LoBBegBw7VLbS-dWt_vTOl2ahS6XKqCLMozPGk8GuJ/pub?output=csv`;
+      const response = await fetch(url);
+      const text = await response.text();
+      const jsonData = JSON.parse(text.substring(47, text.length - 2));
+
+      const rows = jsonData.table.rows;
+      const labels = [];
+      const suhu = [];
+      const kelembapan = [];
+      const status = [];
+
+      rows.forEach(row => {
+        labels.push(row.c[0].v);          // Waktu
+        suhu.push(row.c[1].v);            // Suhu
+        kelembapan.push(row.c[2].v);      // Kelembapan
+        status.push(row.c[3].v);          // Status
+      });
+
+      return { labels, suhu, kelembapan, status };
+    }
+
+    async function drawChart() {
+      const data = await fetchData();
+      const ctx = document.getElementById('chart').getContext('2d');
+
+      const chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: data.labels,
+          datasets: [
+            {
+              label: 'Suhu (°C)',
+              data: data.suhu,
+              borderColor: 'red',
+              fill: false,
+              tension: 0.2
+            },
+            {
+              label: 'Kelembapan (%)',
+              data: data.kelembapan,
+              borderColor: 'blue',
+              fill: false,
+              tension: 0.2
+            },
+            {
+              label: 'Status Alarm',
+              data: data.status.map(s => s === "NORMAL" ? 0 : 1),
+              borderColor: 'green',
+              fill: false,
+              stepped: true,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              title: { display: true, text: 'Suhu / Kelembapan' }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              min: 0,
+              max: 1,
+              title: { display: true, text: 'Status' },
+              ticks: { callback: v => v === 0 ? 'NORMAL' : 'ALARM' }
+            }
+          }
+        }
+      });
+    }
+
+    drawChart();
+  </script>
+</body>
+</html>
