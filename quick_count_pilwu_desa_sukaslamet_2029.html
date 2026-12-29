@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Count Pilwu Desa Sukaslamet 2029</title>
+    <style>
+        :root {
+            --bg-app: #f1f5f9;
+            --bg-surface: rgba(255, 255, 255, 0.94);
+            --navy-950: #020617;
+            --navy-900: #0f172a;
+            --navy-800: #1e293b;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-soft: #e2e8f0;
+            --indigo: #4f46e5;
+            --emerald: #059669;
+            --amber: #d97706;
+            --rose: #e11d48;
+            --radius-xl: 20px;
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --shadow-sm: 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 20px 45px -15px rgba(15, 23, 42, 0.22);
+        }
+
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
+        body {
+            font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(circle at 12% 8%, rgba(79, 70, 229, 0.10), transparent 36%),
+                radial-gradient(circle at 90% 14%, rgba(16, 185, 129, 0.10), transparent 40%),
+                var(--bg-app);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .shell { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+
+        /* Top Navigation */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            color: #fff;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: var(--shadow-sm);
+        }
+        .topbar-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .brand-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #4f46e5, #059669);
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 17px;
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.35);
+        }
+        .brand-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+        .brand-sub { margin: 2px 0 0; font-size: 12px; color: #cbd5e1; }
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+            background: rgba(244, 63, 94, 0.2);
+            color: #fda4af;
+            border: 1px solid rgba(244, 63, 94, 0.4);
+            margin-left: 8px;
+        }
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #fb7185;
+            animation: pulseDot 1.3s infinite;
+        }
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.35; }
+        }
+
+        .nav-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            background: rgba(30, 41, 59, 0.85);
+            padding: 5px;
+            border-radius: 14px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        .nav-btn {
+            border: 0;
+            background: transparent;
+            color: #cbd5e1;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.08); }
+        .nav-btn.active { background: var(--indigo); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4); }
+
+        /* Buttons */
+        .btn {
+            border: 1px solid transparent;
+            border-radius: 11px;
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-dark { background: var(--navy-900); color: #fff; }
+        .btn-dark:hover { background: var(--navy-800); }
+        .btn-indigo { background: var(--indigo); color: #fff; }
+        .btn-indigo:hover { background: #4338ca; }
+        .btn-emerald { background: var(--emerald); color: #fff; }
+        .btn-emerald:hover { background: #047857; }
+        .btn-amber { background: var(--amber); color: #fff; }
+        .btn-amber:hover { background: #b45309; }
+        .btn-rose { background: var(--rose); color: #fff; }
+        .btn-rose:hover { background: #be123c; }
+        .btn-ghost { background: rgba(30,41,59,0.85); color: #e2e8f0; border-color: rgba(148,163,184,0.28); }
+        .btn-ghost:hover { background: rgba(51,65,85,0.95); }
+        .btn-light { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
+        .btn-light:hover { background: #e2e8f0; }
+
+        /* Layout Cards */
+        .main-area { padding: 24px 0 48px; }
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+        }
+        .hero-banner {
+            background: linear-gradient(125deg, #0f172a 0%, #1e293b 55%, #312e81 100%);
+            color: #fff;
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 20px;
+        }
+        .hero-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            background: rgba(16, 185, 129, 0.22);
+            color: #6ee7b7;
+            border: 1px solid rgba(110, 231, 183, 0.35);
+            margin-bottom: 8px;
+        }
+        .hero-title { margin: 0; font-size: clamp(20px, 3vw, 30px); font-weight: 900; letter-spacing: -0.02em; }
+        .hero-sub { margin: 6px 0 0; font-size: 14px; color: #cbd5e1; }
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            padding: 12px 16px;
+            border-radius: 14px;
+        }
+        .hero-meta-label { font-size: 10px; text-transform: uppercase; color: #94a3b8; font-weight: 700; }
+        .hero-meta-val { font-size: 14px; font-weight: 800; margin-top: 2px; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .stat-card {
+            padding: 18px;
+            border-radius: 18px;
+            background: #fff;
+            border: 1px solid var(--border-soft);
+            box-shadow: var(--shadow-sm);
+        }
+        .stat-label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; }
+        .stat-value { font-size: 26px; font-weight: 900; margin: 6px 0 2px; letter-spacing: -0.02em; }
+        .stat-note { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+        .progress-track { width: 100%; height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+        .progress-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+
+        .candidates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+        .cand-card {
+            position: relative;
+            background: #fff;
+            border-radius: 20px;
+            padding: 20px;
+            border: 2px solid var(--border-soft);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .cand-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .cand-card.leader { border-color: #f59e0b; box-shadow: 0 12px 30px -10px rgba(245, 158, 11, 0.32); }
+        .leader-badge {
+            position: absolute;
+            top: -12px;
+            right: 16px;
+            background: linear-gradient(90deg, #f59e0b, #eab308);
+            color: #0f172a;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35);
+        }
+        .cand-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+        .avatar-wrap { position: relative; flex-shrink: 0; }
+        .avatar-img {
+            object-fit: cover;
+            object-position: top;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 12px rgba(15,23,42,0.16);
+            display: block;
+        }
+        .avatar-fallback {
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-weight: 900;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 12px rgba(15,23,42,0.16);
+        }
+        .avatar-num {
+            position: absolute;
+            bottom: -4px;
+            right: -4px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 900;
+            display: grid;
+            place-items: center;
+            border: 2px solid #fff;
+        }
+        .shape-rounded { border-radius: 18px; }
+        .shape-circle { border-radius: 999px; }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+        .chart-canvas { width: 100%; height: 290px; display: block; }
+
+        /* Tables & Forms */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border-soft); background: #fff; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        thead th {
+            background: var(--navy-900);
+            color: #fff;
+            padding: 12px 10px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+        tbody td { padding: 10px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+        tbody tr:hover { background: #f8fafc; }
+        tfoot td { padding: 12px 10px; background: #f1f5f9; font-weight: 900; border-top: 2px solid #cbd5e1; white-space: nowrap; }
+        .num-right { text-align: right; }
+        .num-center { text-align: center; }
+
+        .input-num {
+            width: 82px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            text-align: center;
+            font-weight: 700;
+            font-size: 13px;
+        }
+        .input-num:focus { outline: 2px solid var(--indigo); border-color: transparent; }
+        .input-text, .select-box {
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 13px;
+            background: #fff;
+            color: #0f172a;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+        .status-done { background: #dcfce7; color: #166534; }
+        .status-pending { background: #fef3c7; color: #92400e; }
+        .status-warn { background: #ffe4e6; color: #9f1239; }
+
+        .save-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 18px;
+            border-radius: 16px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+        }
+        .save-bar.dirty { background: #fffbeb; border-color: #f59e0b; }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+        .guide-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 13px;
+            line-height: 1.55;
+            color: #334155;
+        }
+        .guide-box ol { margin: 8px 0 0 18px; padding: 0; }
+        .guide-box li { margin-bottom: 4px; }
+
+        /* Live Streaming Overlay */
+        .stream-root {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .stream-dark { background: radial-gradient(circle at top right, #1e293b 0%, #020617 72%); color: #fff; }
+        .stream-chroma { background: #00FF00; color: #fff; }
+        .stream-minimal { background: transparent; color: #fff; }
+
+        .stream-controls {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 80;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            background: rgba(2, 6, 23, 0.88);
+            backdrop-filter: blur(10px);
+            padding: 8px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.2);
+            max-width: calc(100vw - 24px);
+        }
+        .stream-controls-hover {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 80;
+            opacity: 0.14;
+            transition: opacity 0.25s ease;
+        }
+        .stream-controls-hover:hover,
+        .stream-controls-hover:focus { opacity: 1; }
+
+        .stream-exit-preview {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 80;
+            opacity: 0.2;
+            transition: opacity 0.25s ease;
+        }
+        .stream-exit-preview:hover,
+        .stream-exit-preview:focus { opacity: 1; }
+
+        .stream-panel {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto 14px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 18px;
+            padding: 14px 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+        }
+        .stream-bars-stage {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto 14px;
+            height: min(56vh, 450px);
+            min-height: 290px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 18px;
+            padding: 20px 18px 0;
+            background: rgba(15, 23, 42, 0.58);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+            overflow-x: auto;
+        }
+        .stream-bars-stage.rtl { flex-direction: row-reverse; }
+        .stream-bars-stage.ltr { flex-direction: row; }
+
+        .stream-bar-col {
+            flex: 1 1 0;
+            min-width: 125px;
+            max-width: 240px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 8px;
+        }
+        .stream-bar-head {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+        .stream-bar-pct {
+            font-size: clamp(22px, 3vw, 36px);
+            font-weight: 900;
+            line-height: 1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.65);
+        }
+        .stream-bar-votes {
+            font-size: clamp(12px, 1.5vw, 16px);
+            font-weight: 800;
+            color: #e2e8f0;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.65);
+        }
+        .stream-bar-pill {
+            width: 100%;
+            min-height: 58px;
+            border-radius: 18px 18px 0 0;
+            transition: height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 12px 10px 8px;
+            border: 2px solid rgba(255,255,255,0.28);
+            border-bottom: none;
+            box-shadow: 0 -8px 24px rgba(0,0,0,0.3);
+        }
+        .stream-bar-pill.leader {
+            border-color: #fbbf24;
+            box-shadow: 0 -8px 30px rgba(251, 191, 36, 0.38);
+        }
+        .stream-bar-name {
+            margin-top: 8px;
+            font-size: clamp(12px, 1.4vw, 15px);
+            font-weight: 900;
+            color: #fff;
+            text-align: center;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.65);
+            word-break: break-word;
+        }
+
+        /* Toast & Modal */
+        .toast-stack {
+            position: fixed;
+            top: 76px;
+            right: 16px;
+            z-index: 95;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 340px;
+            pointer-events: none;
+        }
+        .toast {
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+        }
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            display: grid;
+            place-items: center;
+            padding: 16px;
+        }
+        .modal-box {
+            background: #fff;
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 430px;
+            width: 100%;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff !important; }
+            .table-wrap { border: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+    (function () {
+        'use strict';
+
+        // ============================================================
+        // KONFIGURASI & STORAGE AMAN (SANDBOX / IFRAME SAFE)
+        // ============================================================
+        const STORAGE_KEY = 'pilwu_sukaslamet_2029_v2';
+        const STREAM_KEY = 'pilwu_sukaslamet_2029_stream_v2';
+        const PIN_KEY = 'pilwu_sukaslamet_2029_pin_v2';
+        const CHANNEL_NAME = 'pilwu_sukaslamet_2029_sync_v2';
+        const MAX_PHOTO_BYTES = 6 * 1024 * 1024;
+        const TPS_COUNT = 18;
+        const memStore = {};
+
+        const PHOTO_PRESETS = [
+            { label: 'Kecil', size: 56 },
+            { label: 'Sedang', size: 76 },
+            { label: 'Besar', size: 96 },
+            { label: 'Ekstra', size: 120 }
+        ];
+
+        function safeGet(key) {
+            try {
+                return window.localStorage.getItem(key);
+            } catch (err) {
+                return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+            }
+        }
+
+        function safeSet(key, value) {
+            memStore[key] = value;
+            try {
+                window.localStorage.setItem(key, value);
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        let broadcast = null;
+        try {
+            if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
+                broadcast = new BroadcastChannel(CHANNEL_NAME);
+            }
+        } catch (err) {
+            broadcast = null;
+        }
+
+        function getPin() {
+            return safeGet(PIN_KEY) || '1234';
+        }
+
+        function defaultCandidates() {
+            return [
+                { id: 1, number: '01', name: 'H. Ahmad Suryadi', color: '#4f46e5', photo: '' },
+                { id: 2, number: '02', name: 'Hj. Siti Rahmawati', color: '#059669', photo: '' },
+                { id: 3, number: '03', name: 'Budi Santoso, S.IP', color: '#d97706', photo: '' }
+            ];
+        }
+
+        function createEmptyTps(candidates) {
+            return Array.from({ length: TPS_COUNT }, function (_, idx) {
+                const votes = {};
+                candidates.forEach(function (c) { votes[c.id] = 0; });
+                return {
+                    id: 'tps-' + (idx + 1),
+                    name: 'TPS ' + String(idx + 1).padStart(2, '0'),
+                    dpt: 0,
+                    votes: votes,
+                    invalid: 0
+                };
+            });
+        }
+
+        function createDefaultData() {
+            const candidates = defaultCandidates();
+            return {
+                lastUpdated: new Date().toISOString(),
+                photoSettings: { size: 76, shape: 'rounded' },
+                candidates: candidates,
+                tpsList: createEmptyTps(candidates)
+            };
+        }
+
+        function loadData() {
+            try {
+                const raw = safeGet(STORAGE_KEY);
+                if (!raw) {
+                    const init = createDefaultData();
+                    persistData(init, false);
+                    return init;
+                }
+                const parsed = JSON.parse(raw);
+                const candidates = Array.isArray(parsed.candidates) && parsed.candidates.length
+                    ? parsed.candidates.map(function (c, i) {
+                        return {
+                            id: c.id !== undefined ? c.id : (i + 1),
+                            number: String(c.number || String(i + 1).padStart(2, '0')),
+                            name: String(c.name || ('Calon ' + (i + 1))),
+                            color: c.color || '#4f46e5',
+                            photo: c.photo || ''
+                        };
+                    })
+                    : defaultCandidates();
+
+                const rawTps = Array.isArray(parsed.tpsList) ? parsed.tpsList : [];
+                const tpsList = Array.from({ length: TPS_COUNT }, function (_, idx) {
+                    const existing = rawTps[idx] || {};
+                    const votes = {};
+                    candidates.forEach(function (c) {
+                        votes[c.id] = Math.max(0, Number(existing.votes && existing.votes[c.id]) || 0);
+                    });
+                    return {
+                        id: existing.id || ('tps-' + (idx + 1)),
+                        name: existing.name || ('TPS ' + String(idx + 1).padStart(2, '0')),
+                        dpt: Math.max(0, Number(existing.dpt) || 0),
+                        votes: votes,
+                        invalid: Math.max(0, Number(existing.invalid) || 0)
+                    };
+                });
+
+                const photoSettings = {
+                    size: Math.min(140, Math.max(48, Number(parsed.photoSettings && parsed.photoSettings.size) || 76)),
+                    shape: (parsed.photoSettings && parsed.photoSettings.shape === 'circle') ? 'circle' : 'rounded'
+                };
+
+                return {
+                    lastUpdated: parsed.lastUpdated || new Date().toISOString(),
+                    photoSettings: photoSettings,
+                    candidates: candidates,
+                    tpsList: tpsList
+                };
+            } catch (err) {
+                return createDefaultData();
+            }
+        }
+
+        function persistData(data, notify) {
+            data.lastUpdated = new Date().toISOString();
+            safeSet(STORAGE_KEY, JSON.stringify(data));
+            if (notify !== false && broadcast) {
+                try { broadcast.postMessage({ type: 'DATA_UPDATED', at: data.lastUpdated }); } catch (err) {}
+            }
+        }
+
+        function defaultStreamConfig() {
+            return { theme: 'default', direction: 'rtl', sort: 'number', controlsHidden: false };
+        }
+
+        function loadStreamConfig() {
+            try {
+                const raw = safeGet(STREAM_KEY);
+                if (!raw) return defaultStreamConfig();
+                const parsed = JSON.parse(raw);
+                return {
+                    theme: (parsed.theme === 'chroma' || parsed.theme === 'transparent') ? parsed.theme : 'default',
+                    direction: parsed.direction === 'ltr' ? 'ltr' : 'rtl',
+                    sort: parsed.sort === 'votes' ? 'votes' : 'number',
+                    controlsHidden: Boolean(parsed.controlsHidden)
+                };
+            } catch (err) {
+                return defaultStreamConfig();
+            }
+        }
+
+        function saveStreamConfig() {
+            safeSet(STREAM_KEY, JSON.stringify(state.stream));
+        }
+
+        // ============================================================
+        // DETEKSI URL LOCK MODE (?view=live atau #live)
+        // ============================================================
+        function parseInitialUrlLock() {
+            const cfg = loadStreamConfig();
+            let locked = false;
+            try {
+                const params = new URLSearchParams(window.location.search || '');
+                const hash = (window.location.hash || '').toLowerCase();
+                if (params.get('view') === 'live' || hash === '#live' || hash.indexOf('#live?') === 0) {
+                    locked = true;
+                }
+                const themeParam = (params.get('theme') || '').toLowerCase();
+                if (themeParam === 'default' || themeParam === 'chroma' || themeParam === 'transparent') {
+                    cfg.theme = themeParam;
+                }
+                const dirParam = (params.get('dir') || '').toLowerCase();
+                if (dirParam === 'rtl' || dirParam === 'ltr') {
+                    cfg.direction = dirParam;
+                }
+            } catch (err) {}
+            return { locked: locked, stream: cfg };
+        }
+
+        const initialUrl = parseInitialUrlLock();
+
+        const state = {
+            data: loadData(),
+            view: initialUrl.locked ? 'stream' : 'public',
+            urlLockedLive: initialUrl.locked,
+            previewLiveOnly: false,
+            adminLoggedIn: false,
+            adminDraft: null,
+            isDirty: false,
+            recapSearch: '',
+            recapStatus: 'all',
+            stream: initialUrl.stream,
+            confirmState: null,
+            toasts: []
+        };
+
+        // ============================================================
+        // UTILITAS & KALKULASI
+        // ============================================================
+        function fmtNum(n) {
+            return new Intl.NumberFormat('id-ID').format(Number(n) || 0);
+        }
+
+        function fmtDate(iso) {
+            try {
+                return new Date(iso).toLocaleString('id-ID', {
+                    day: '2-digit', month: 'short', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit', second: '2-digit'
+                }) + ' WIB';
+            } catch (err) {
+                return '-';
+            }
+        }
+
+        function initialsOf(name) {
+            const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+            if (!parts.length) return 'CK';
+            return parts.slice(0, 2).map(function (p) { return p.charAt(0).toUpperCase(); }).join('');
+        }
+
+        function cloneTpsList(list) {
+            return list.map(function (tps) {
+                return {
+                    id: tps.id,
+                    name: tps.name,
+                    dpt: Number(tps.dpt) || 0,
+                    votes: Object.assign({}, tps.votes),
+                    invalid: Number(tps.invalid) || 0
+                };
+            });
+        }
+
+        function ensureAdminDraft() {
+            if (!state.adminDraft) {
+                state.adminDraft = cloneTpsList(state.data.tpsList);
+            }
+        }
+
+        function isTpsSubmitted(tps, candidates) {
+            const cands = candidates || state.data.candidates;
+            const sah = cands.reduce(function (s, c) { return s + (Number(tps.votes[c.id]) || 0); }, 0);
+            return (sah + (Number(tps.invalid) || 0)) > 0;
+        }
+
+        function computeStats(tpsList, candidates) {
+            const list = tpsList || state.data.tpsList;
+            const cands = candidates || state.data.candidates;
+            let totalDpt = 0, totalValid = 0, totalInvalid = 0, submittedTps = 0, overVoteTps = 0;
+            const candidateTotals = {};
+            cands.forEach(function (c) { candidateTotals[c.id] = 0; });
+
+            list.forEach(function (tps) {
+                const dpt = Number(tps.dpt) || 0;
+                const rowValid = cands.reduce(function (s, c) { return s + (Number(tps.votes[c.id]) || 0); }, 0);
+                const rowInvalid = Number(tps.invalid) || 0;
+                const rowTotal = rowValid + rowInvalid;
+                totalDpt += dpt;
+                if (rowTotal > 0) {
+                    submittedTps++;
+                    totalValid += rowValid;
+                    totalInvalid += rowInvalid;
+                    cands.forEach(function (c) { candidateTotals[c.id] += Number(tps.votes[c.id]) || 0; });
+                    if (dpt > 0 && rowTotal > dpt) overVoteTps++;
+                }
+            });
+
+            const totalVotes = totalValid + totalInvalid;
+            let maxVote = -1, leaderId = null, tie = false;
+            if (totalValid > 0) {
+                cands.forEach(function (c) {
+                    const v = candidateTotals[c.id] || 0;
+                    if (v > maxVote) { maxVote = v; leaderId = c.id; tie = false; }
+                    else if (v === maxVote && v > 0) { tie = true; }
+                });
+            }
+
+            return {
+                totalDpt: totalDpt,
+                totalValid: totalValid,
+                totalInvalid: totalInvalid,
+                totalVotes: totalVotes,
+                submittedTps: submittedTps,
+                totalTps: list.length,
+                overVoteTps: overVoteTps,
+                participationPct: totalDpt > 0 ? (totalVotes / totalDpt) * 100 : 0,
+                validPct: totalVotes > 0 ? (totalValid / totalVotes) * 100 : 0,
+                invalidPct: totalVotes > 0 ? (totalInvalid / totalVotes) * 100 : 0,
+                candidateTotals: candidateTotals,
+                leaderId: tie ? null : leaderId
+            };
+        }
+
+        function el(tag, attrs, children) {
+            const node = document.createElement(tag);
+            const props = attrs || {};
+            Object.keys(props).forEach(function (k) {
+                const v = props[k];
+                if (v === null || v === undefined || v === false) return;
+                if (k === 'className') node.className = v;
+                else if (k === 'textContent') node.textContent = v;
+                else if (k === 'value') node.value = v;
+                else if (k.indexOf('on') === 0 && typeof v === 'function') {
+                    node.addEventListener(k.slice(2).toLowerCase(), v);
+                } else if (k === 'style' && typeof v === 'object') {
+                    Object.assign(node.style, v);
+                } else {
+                    node.setAttribute(k, String(v));
+                }
+            });
+            const list = Array.isArray(children) ? children : (children !== undefined ? [children] : []);
+            list.forEach(function (child) {
+                if (child === null || child === undefined || child === false) return;
+                node.appendChild(
+                    typeof child === 'string' || typeof child === 'number'
+                        ? document.createTextNode(String(child))
+                        : child
+                );
+            });
+            return node;
+        }
+
+        function showToast(message, type) {
+            const colors = { success: '#059669', info: '#1e293b', error: '#e11d48', warn: '#d97706' };
+            const id = Date.now() + Math.random();
+            state.toasts.push({ id: id, message: message, color: colors[type] || colors.info });
+            renderOverlays();
+            setTimeout(function () {
+                state.toasts = state.toasts.filter(function (t) { return t.id !== id; });
+                renderOverlays();
+            }, 3000);
+        }
+
+        function requestConfirm(title, message, onConfirm) {
+            state.confirmState = { title: title, message: message, onConfirm: onConfirm };
+            renderOverlays();
+        }
+
+        function copyText(text, successMsg) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (ok) showToast(successMsg || 'Berhasil disalin ke clipboard.', 'success');
+                else showToast('Gagal menyalin otomatis. Silakan salin manual.', 'warn');
+            } catch (err) {
+                showToast('Clipboard dibatasi browser/iframe. Silakan salin manual.', 'warn');
+            }
+        }
+
+        // ============================================================
+        // FOTO CALON & AVATAR
+        // ============================================================
+        function compressPhotoFile(file, candidateId) {
+            if (!file) return;
+            const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+            if (allowed.indexOf(file.type) === -1) {
+                showToast('Format foto harus JPG, PNG, atau WebP.', 'error');
+                return;
+            }
+            if (file.size > MAX_PHOTO_BYTES) {
+                showToast('Ukuran foto maksimal 6 MB.', 'error');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function () {
+                const img = new Image();
+                img.onload = function () {
+                    const maxDim = 340;
+                    let w = img.width, h = img.height;
+                    if (w > h && w > maxDim) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                    else if (h >= w && h > maxDim) { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                    const cand = state.data.candidates.find(function (c) { return c.id === candidateId; });
+                    if (cand) {
+                        cand.photo = dataUrl;
+                        persistData(state.data, true);
+                        showToast('Foto calon berhasil dikompresi & disimpan.', 'success');
+                        renderApp();
+                    }
+                };
+                img.onerror = function () { showToast('Gagal membaca file gambar.', 'error'); };
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function createAvatarElement(candidate, sizeOverride) {
+            const size = sizeOverride || state.data.photoSettings.size;
+            const shapeClass = state.data.photoSettings.shape === 'circle' ? 'shape-circle' : 'shape-rounded';
+
+            function makeFallback() {
+                return el('div', {
+                    className: 'avatar-fallback ' + shapeClass,
+                    style: {
+                        width: size + 'px',
+                        height: size + 'px',
+                        backgroundColor: candidate.color,
+                        fontSize: Math.max(14, Math.round(size * 0.34)) + 'px'
+                    },
+                    textContent: initialsOf(candidate.name)
+                });
+            }
+
+            let media;
+            if (candidate.photo) {
+                media = el('img', {
+                    src: candidate.photo,
+                    alt: candidate.name,
+                    className: 'avatar-img ' + shapeClass,
+                    style: { width: size + 'px', height: size + 'px' },
+                    onError: function () { this.replaceWith(makeFallback()); }
+                });
+            } else {
+                media = makeFallback();
+            }
+
+            return el('div', { className: 'avatar-wrap' }, [
+                media,
+                el('span', {
+                    className: 'avatar-num',
+                    style: { backgroundColor: candidate.color },
+                    textContent: candidate.number
+                })
+            ]);
+        }
+
+        // ============================================================
+        // CANVAS CHARTS (BATANG & DONAT)
+        // ============================================================
+        function drawBarChart(canvas, candidates, totals) {
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            const w = Math.max(260, rect.width || 560);
+            const h = Math.max(220, rect.height || 290);
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            ctx.clearRect(0, 0, w, h);
+
+            const values = candidates.map(function (c) { return totals[c.id] || 0; });
+            const maxVal = Math.max(10, Math.max.apply(null, values));
+            const pad = { top: 28, right: 16, bottom: 48, left: 52 };
+            const plotW = w - pad.left - pad.right;
+            const plotH = h - pad.top - pad.bottom;
+
+            ctx.font = '600 11px Inter, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            for (let i = 0; i <= 4; i++) {
+                const ratio = i / 4;
+                const y = pad.top + plotH * (1 - ratio);
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(pad.left, y);
+                ctx.lineTo(w - pad.right, y);
+                ctx.stroke();
+                ctx.fillStyle = '#64748b';
+                ctx.fillText(fmtNum(Math.round(maxVal * ratio)), pad.left - 8, y);
+            }
+
+            const slotW = plotW / Math.max(1, candidates.length);
+            const barW = Math.min(68, slotW * 0.56);
+
+            candidates.forEach(function (c, idx) {
+                const val = values[idx];
+                const barH = (val / maxVal) * plotH;
+                const x = pad.left + idx * slotW + (slotW - barW) / 2;
+                const y = pad.top + plotH - barH;
+
+                ctx.fillStyle = c.color;
+                ctx.beginPath();
+                if (typeof ctx.roundRect === 'function') {
+                    ctx.roundRect(x, y, barW, Math.max(3, barH), [8, 8, 0, 0]);
+                } else {
+                    ctx.rect(x, y, barW, Math.max(3, barH));
+                }
+                ctx.fill();
+
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '800 12px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(fmtNum(val), x + barW / 2, y - 10);
+
+                ctx.fillStyle = '#334155';
+                ctx.font = '700 11px Inter, sans-serif';
+                ctx.fillText('No. ' + c.number, x + barW / 2, h - pad.bottom + 18);
+            });
+        }
+
+        function drawDoughnutChart(canvas, candidates, totals) {
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            const w = Math.max(260, rect.width || 420);
+            const h = Math.max(220, rect.height || 290);
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            ctx.clearRect(0, 0, w, h);
+
+            const total = candidates.reduce(function (s, c) { return s + (totals[c.id] || 0); }, 0);
+            const cx = w * 0.36;
+            const cy = h * 0.5;
+            const radius = Math.min(cx - 18, cy - 18, 102);
+            const innerR = radius * 0.6;
+
+            let startAngle = -Math.PI / 2;
+            if (total === 0) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.arc(cx, cy, innerR, Math.PI * 2, 0, true);
+                ctx.fillStyle = '#e2e8f0';
+                ctx.fill();
+            } else {
+                candidates.forEach(function (c) {
+                    const v = totals[c.id] || 0;
+                    const slice = (v / total) * Math.PI * 2;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, radius, startAngle, startAngle + slice);
+                    ctx.arc(cx, cy, innerR, startAngle + slice, startAngle, true);
+                    ctx.closePath();
+                    ctx.fillStyle = c.color;
+                    ctx.fill();
+                    startAngle += slice;
+                });
+            }
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '900 18px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(fmtNum(total), cx, cy - 6);
+            ctx.fillStyle = '#64748b';
+            ctx.font = '700 10px Inter, sans-serif';
+            ctx.fillText('SUARA SAH', cx, cy + 12);
+
+            const legX = Math.max(cx + radius + 18, w * 0.66);
+            let legY = Math.max(28, cy - candidates.length * 16);
+            ctx.textAlign = 'left';
+            candidates.forEach(function (c) {
+                const v = totals[c.id] || 0;
+                const pct = total > 0 ? ((v / total) * 100).toFixed(1) : '0.0';
+                ctx.fillStyle = c.color;
+                ctx.fillRect(legX, legY - 6, 12, 12);
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '700 12px Inter, sans-serif';
+                ctx.fillText('No. ' + c.number + ' (' + pct + '%)', legX + 18, legY);
+                legY += 28;
+            });
+        }
+
+        // ============================================================
+        // VIEWS: TOPBAR, PUBLIK, REKAP, STREAM, ADMIN
+        // ============================================================
+        function renderTopbar() {
+            const tabs = [
+                { id: 'public', label: 'Hasil Publik' },
+                { id: 'recap', label: 'Rekapan TPS' },
+                { id: 'stream', label: 'Live Streaming' },
+                { id: 'admin', label: 'Panel Admin' }
+            ];
+
+            return el('header', { className: 'topbar no-print' }, [
+                el('div', { className: 'shell topbar-inner' }, [
+                    el('div', { className: 'brand', onClick: function () { switchView('public'); } }, [
+                        el('div', { className: 'brand-badge', textContent: 'QC' }),
+                        el('div', {}, [
+                            el('div', { style: { display: 'flex', alignItems: 'center' } }, [
+                                el('h1', { className: 'brand-title', textContent: 'Quick Count Pilwu 2029' }),
+                                el('span', { className: 'live-pill' }, [
+                                    el('span', { className: 'live-dot' }),
+                                    'LIVE'
+                                ])
+                            ]),
+                            el('p', { className: 'brand-sub', textContent: 'Desa Sukaslamet • 18 TPS' })
+                        ])
+                    ]),
+                    el('nav', { className: 'nav-group' }, tabs.map(function (t) {
+                        return el('button', {
+                            className: 'nav-btn' + (state.view === t.id ? ' active' : ''),
+                            textContent: t.label,
+                            onClick: function () { switchView(t.id); }
+                        });
+                    })),
+                    el('div', { style: { display: 'flex', gap: '8px' } }, [
+                        el('button', {
+                            className: 'btn btn-ghost',
+                            textContent: 'Segarkan',
+                            onClick: function () {
+                                state.data = loadData();
+                                state.adminDraft = null;
+                                state.isDirty = false;
+                                showToast('Data berhasil disegarkan.', 'info');
+                                renderApp();
+                            }
+                        }),
+                        el('button', { className: 'btn btn-ghost', textContent: 'Layar Penuh', onClick: toggleFullscreen })
+                    ])
+                ])
+            ]);
+        }
+
+        function renderPublicView() {
+            const stats = computeStats();
+            const banner = el('div', { className: 'hero-banner' }, [
+                el('div', {}, [
+                    el('span', { className: 'hero-tag', textContent: 'Hitung Cepat Resmi (Sementara)' }),
+                    el('h2', { className: 'hero-title', textContent: 'Quick Count Pilwu Desa Sukaslamet 2029' }),
+                    el('p', { className: 'hero-sub', textContent: 'Pemantauan hasil suara real-time dari 18 TPS Desa Sukaslamet.' })
+                ]),
+                el('div', { className: 'hero-meta' }, [
+                    el('div', {}, [
+                        el('div', { className: 'hero-meta-label', textContent: 'Pembaruan Terakhir' }),
+                        el('div', { className: 'hero-meta-val', style: { color: '#fbbf24' }, textContent: fmtDate(state.data.lastUpdated) })
+                    ]),
+                    el('div', {}, [
+                        el('div', { className: 'hero-meta-label', textContent: 'TPS Masuk' }),
+                        el('div', { className: 'hero-meta-val', style: { color: '#34d399' }, textContent: stats.submittedTps + ' / ' + stats.totalTps + ' TPS' })
+                    ])
+                ])
+            ]);
+
+            const kpis = [
+                { label: 'Total DPT', value: fmtNum(stats.totalDpt), note: 'Pemilih Terdaftar', color: '#0f172a' },
+                { label: 'Suara Masuk', value: fmtNum(stats.totalVotes), note: 'Total Surat Suara', color: '#4f46e5' },
+                { label: 'Suara Sah', value: fmtNum(stats.totalValid), note: stats.validPct.toFixed(1) + '% dari masuk', color: '#059669' },
+                { label: 'Tidak Sah', value: fmtNum(stats.totalInvalid), note: stats.invalidPct.toFixed(1) + '% dari masuk', color: '#e11d48' },
+                {
+                    label: 'TPS Masuk',
+                    value: stats.submittedTps + ' / ' + stats.totalTps,
+                    note: 'Progres Input TPS',
+                    color: '#d97706',
+                    bar: (stats.submittedTps / Math.max(1, stats.totalTps)) * 100
+                },
+                { label: 'Partisipasi', value: stats.participationPct.toFixed(1) + '%', note: 'Dari Total DPT', color: '#0284c7' }
+            ];
+
+            const statsGrid = el('div', { className: 'stats-grid' }, kpis.map(function (s) {
+                return el('div', { className: 'stat-card' }, [
+                    el('div', { className: 'stat-label', textContent: s.label }),
+                    el('div', { className: 'stat-value', style: { color: s.color }, textContent: s.value }),
+                    el('div', { className: 'stat-note', textContent: s.note }),
+                    s.bar !== undefined ? el('div', { className: 'progress-track', style: { marginTop: '10px' } }, [
+                        el('div', { className: 'progress-fill', style: { width: Math.min(100, s.bar) + '%', background: 'linear-gradient(90deg,#4f46e5,#059669)' } })
+                    ]) : null
+                ]);
+            }));
+
+            const candCards = el('div', { className: 'candidates-grid' }, state.data.candidates.map(function (c) {
+                const votes = stats.candidateTotals[c.id] || 0;
+                const pct = stats.totalValid > 0 ? (votes / stats.totalValid) * 100 : 0;
+                const isLeader = stats.leaderId === c.id && votes > 0;
+                return el('div', { className: 'cand-card' + (isLeader ? ' leader' : '') }, [
+                    isLeader ? el('div', { className: 'leader-badge', textContent: 'Unggul Sementara' }) : null,
+                    el('div', { className: 'cand-header' }, [
+                        createAvatarElement(c),
+                        el('div', {}, [
+                            el('div', { style: { fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', color: '#64748b' }, textContent: 'Calon Nomor Urut ' + c.number }),
+                            el('h3', { style: { margin: '2px 0 0', fontSize: '19px', fontWeight: 900 }, textContent: c.name })
+                        ])
+                    ]),
+                    el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '8px' } }, [
+                        el('div', {}, [
+                            el('span', { style: { fontSize: '30px', fontWeight: 900 }, textContent: fmtNum(votes) }),
+                            el('span', { style: { fontSize: '12px', color: '#64748b', marginLeft: '6px', fontWeight: 700 }, textContent: 'suara' })
+                        ]),
+                        el('span', { style: { fontSize: '22px', fontWeight: 900, color: c.color }, textContent: pct.toFixed(2) + '%' })
+                    ]),
+                    el('div', { className: 'progress-track' }, [
+                        el('div', { className: 'progress-fill', style: { width: pct + '%', backgroundColor: c.color } })
+                    ])
+                ]);
+            }));
+
+            const barCanvas = el('canvas', { className: 'chart-canvas' });
+            const donutCanvas = el('canvas', { className: 'chart-canvas' });
+
+            const chartsGrid = el('div', { className: 'charts-grid' }, [
+                el('div', { className: 'card', style: { padding: '20px' } }, [
+                    el('h3', { style: { margin: '0 0 12px', fontSize: '16px', fontWeight: 800 }, textContent: 'Grafik Batang Perolehan Suara Sah' }),
+                    barCanvas
+                ]),
+                el('div', { className: 'card', style: { padding: '20px' } }, [
+                    el('h3', { style: { margin: '0 0 12px', fontSize: '16px', fontWeight: 800 }, textContent: 'Proporsi Perolehan Suara (%)' }),
+                    donutCanvas
+                ])
+            ]);
+
+            const container = el('div', {}, [banner, statsGrid, candCards, chartsGrid]);
+            requestAnimationFrame(function () {
+                drawBarChart(barCanvas, state.data.candidates, stats.candidateTotals);
+                drawDoughnutChart(donutCanvas, state.data.candidates, stats.candidateTotals);
+            });
+            return container;
+        }
+
+        function renderRecapView() {
+            const cands = state.data.candidates;
+            const filtered = state.data.tpsList.filter(function (tps) {
+                const done = isTpsSubmitted(tps, cands);
+                const matchText = tps.name.toLowerCase().indexOf(state.recapSearch.toLowerCase()) !== -1;
+                const matchStatus = state.recapStatus === 'all'
+                    || (state.recapStatus === 'done' && done)
+                    || (state.recapStatus === 'pending' && !done);
+                return matchText && matchStatus;
+            });
+
+            let sumDpt = 0, sumValid = 0, sumInvalid = 0, sumTotal = 0;
+            const sumCand = {};
+            cands.forEach(function (c) { sumCand[c.id] = 0; });
+
+            const rows = filtered.map(function (tps) {
+                const done = isTpsSubmitted(tps, cands);
+                const dpt = Number(tps.dpt) || 0;
+                const rowValid = cands.reduce(function (s, c) { return s + (Number(tps.votes[c.id]) || 0); }, 0);
+                const rowInvalid = Number(tps.invalid) || 0;
+                const rowTotal = rowValid + rowInvalid;
+                const over = done && dpt > 0 && rowTotal > dpt;
+
+                sumDpt += dpt;
+                if (done) {
+                    sumValid += rowValid;
+                    sumInvalid += rowInvalid;
+                    sumTotal += rowTotal;
+                    cands.forEach(function (c) { sumCand[c.id] += Number(tps.votes[c.id]) || 0; });
+                }
+
+                const pct = done && dpt > 0 ? ((rowTotal / dpt) * 100).toFixed(1) + '%' : '-';
+                return el('tr', {}, [
+                    el('td', { style: { fontWeight: 800 }, textContent: tps.name }),
+                    el('td', { className: 'num-right', textContent: fmtNum(dpt) }),
+                    cands.map(function (c) {
+                        return el('td', { className: 'num-right', style: { fontWeight: 700 }, textContent: done ? fmtNum(tps.votes[c.id]) : '-' });
+                    }),
+                    el('td', { className: 'num-right', style: { color: '#059669', fontWeight: 800 }, textContent: done ? fmtNum(rowValid) : '-' }),
+                    el('td', { className: 'num-right', style: { color: '#e11d48', fontWeight: 800 }, textContent: done ? fmtNum(rowInvalid) : '-' }),
+                    el('td', { className: 'num-right', style: { fontWeight: 900 }, textContent: done ? fmtNum(rowTotal) : '-' }),
+                    el('td', { className: 'num-right', style: { color: '#4f46e5', fontWeight: 700 }, textContent: pct }),
+                    el('td', { className: 'num-center' }, [
+                        el('span', {
+                            className: 'status-pill ' + (over ? 'status-warn' : (done ? 'status-done' : 'status-pending')),
+                            textContent: over ? 'Over DPT' : (done ? 'Selesai' : 'Belum')
+                        })
+                    ])
+                ].flat());
+            });
+
+            const totalPct = sumDpt > 0 ? ((sumTotal / sumDpt) * 100).toFixed(1) + '%' : '0.0%';
+
+            return el('div', {}, [
+                el('div', { className: 'toolbar no-print' }, [
+                    el('div', {}, [
+                        el('h2', { style: { margin: 0, fontSize: '24px', fontWeight: 900 }, textContent: 'Rekapitulasi Suara 18 TPS' }),
+                        el('p', { style: { margin: '4px 0 0', fontSize: '13px', color: '#64748b' }, textContent: 'Rincian per TPS Desa Sukaslamet (TPS 01 s/d TPS 18).' })
+                    ]),
+                    el('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } }, [
+                        el('button', { className: 'btn btn-emerald', textContent: 'Ekspor CSV', onClick: exportCsv }),
+                        el('button', { className: 'btn btn-dark', textContent: 'Cetak / PDF', onClick: function () { window.print(); } })
+                    ])
+                ]),
+                el('div', { className: 'card no-print', style: { padding: '14px', marginBottom: '16px', display: 'flex', gap: '12px', flexWrap: 'wrap' } }, [
+                    el('input', {
+                        className: 'input-text',
+                        style: { minWidth: '220px', flex: '1' },
+                        placeholder: 'Cari TPS (misal: TPS 05)...',
+                        value: state.recapSearch,
+                        onInput: function (e) { state.recapSearch = e.target.value; renderApp(); }
+                    }),
+                    el('select', {
+                        className: 'select-box',
+                        value: state.recapStatus,
+                        onChange: function (e) { state.recapStatus = e.target.value; renderApp(); }
+                    }, [
+                        el('option', { value: 'all', textContent: 'Semua Status' }),
+                        el('option', { value: 'done', textContent: 'Selesai Input' }),
+                        el('option', { value: 'pending', textContent: 'Belum Input' })
+                    ])
+                ]),
+                el('div', { className: 'table-wrap' }, [
+                    el('table', {}, [
+                        el('thead', {}, [
+                            el('tr', {}, [
+                                el('th', { textContent: 'TPS' }),
+                                el('th', { className: 'num-right', textContent: 'DPT' }),
+                                cands.map(function (c) {
+                                    return el('th', { className: 'num-right', style: { borderBottom: '3px solid ' + c.color }, textContent: 'No. ' + c.number });
+                                }),
+                                el('th', { className: 'num-right', textContent: 'Sah' }),
+                                el('th', { className: 'num-right', textContent: 'Tdk Sah' }),
+                                el('th', { className: 'num-right', textContent: 'Total' }),
+                                el('th', { className: 'num-right', textContent: 'Partisipasi' }),
+                                el('th', { className: 'num-center', textContent: 'Status' })
+                            ].flat())
+                        ]),
+                        el('tbody', {}, rows.length ? rows : [
+                            el('tr', {}, [el('td', { colspan: 7 + cands.length, className: 'num-center', style: { padding: '24px', color: '#94a3b8' }, textContent: 'Tidak ada data TPS yang cocok.' })])
+                        ]),
+                        el('tfoot', {}, [
+                            el('tr', {}, [
+                                el('td', { textContent: 'TOTAL' }),
+                                el('td', { className: 'num-right', textContent: fmtNum(sumDpt) }),
+                                cands.map(function (c) {
+                                    return el('td', { className: 'num-right', style: { color: c.color }, textContent: fmtNum(sumCand[c.id]) });
+                                }),
+                                el('td', { className: 'num-right', style: { color: '#059669' }, textContent: fmtNum(sumValid) }),
+                                el('td', { className: 'num-right', style: { color: '#e11d48' }, textContent: fmtNum(sumInvalid) }),
+                                el('td', { className: 'num-right', textContent: fmtNum(sumTotal) }),
+                                el('td', { className: 'num-right', style: { color: '#4f46e5' }, textContent: totalPct }),
+                                el('td', { className: 'num-center', textContent: TPS_COUNT + ' TPS' })
+                            ].flat())
+                        ])
+                    ])
+                ])
+            ]);
+        }
+
+        function renderStreamView() {
+            const stats = computeStats();
+            const cfg = state.stream;
+            const dataPct = stats.totalTps > 0 ? (stats.submittedTps / stats.totalTps) * 100 : 0;
+
+            const themeClass = cfg.theme === 'chroma'
+                ? 'stream-chroma'
+                : (cfg.theme === 'transparent' ? 'stream-minimal' : 'stream-dark');
+
+            const orderedCandidates = state.data.candidates.slice().sort(function (a, b) {
+                if (cfg.sort === 'votes') {
+                    return (stats.candidateTotals[b.id] || 0) - (stats.candidateTotals[a.id] || 0);
+                }
+                return String(a.number).localeCompare(String(b.number), undefined, { numeric: true });
+            });
+
+            const maxVotes = Math.max(1, Math.max.apply(null, orderedCandidates.map(function (c) {
+                return stats.candidateTotals[c.id] || 0;
+            })));
+
+            const exitPreviewBtn = state.previewLiveOnly
+                ? el('button', {
+                    className: 'btn btn-rose stream-exit-preview',
+                    textContent: 'Keluar Preview',
+                    onClick: function () {
+                        state.previewLiveOnly = false;
+                        state.view = 'admin';
+                        renderApp();
+                    }
+                })
+                : null;
+
+            const themeSel = el('select', { className: 'select-box' }, [
+                el('option', { value: 'default', textContent: 'Tampilan Awal (Default Dark)' }),
+                el('option', { value: 'chroma', textContent: 'Chroma Key Hijau (#00FF00)' }),
+                el('option', { value: 'transparent', textContent: 'Transparan Minimalis' })
+            ]);
+            themeSel.value = cfg.theme;
+            themeSel.addEventListener('change', function (e) {
+                cfg.theme = e.target.value;
+                saveStreamConfig();
+                renderApp();
+            });
+
+            const dirSel = el('select', { className: 'select-box' }, [
+                el('option', { value: 'rtl', textContent: 'Kanan ke Kiri (RTL)' }),
+                el('option', { value: 'ltr', textContent: 'Kiri ke Kanan (LTR)' })
+            ]);
+            dirSel.value = cfg.direction;
+            dirSel.addEventListener('change', function (e) {
+                cfg.direction = e.target.value;
+                saveStreamConfig();
+                renderApp();
+            });
+
+            const sortSel = el('select', { className: 'select-box' }, [
+                el('option', { value: 'number', textContent: 'Urut: Nomor Urut' }),
+                el('option', { value: 'votes', textContent: 'Urut: Peringkat Suara' })
+            ]);
+            sortSel.value = cfg.sort;
+            sortSel.addEventListener('change', function (e) {
+                cfg.sort = e.target.value;
+                saveStreamConfig();
+                renderApp();
+            });
+
+            const controls = cfg.controlsHidden
+                ? el('button', {
+                    className: 'btn btn-ghost stream-controls-hover',
+                    textContent: 'Kontrol',
+                    onClick: function () {
+                        cfg.controlsHidden = false;
+                        saveStreamConfig();
+                        renderApp();
+                    }
+                })
+                : el('div', { className: 'stream-controls' }, [
+                    themeSel,
+                    dirSel,
+                    sortSel,
+                    el('button', {
+                        className: 'btn btn-indigo',
+                        textContent: 'Reset ke Tampilan Awal',
+                        onClick: function () {
+                            state.stream = defaultStreamConfig();
+                            saveStreamConfig();
+                            showToast('Tampilan Live Streaming dikembalikan ke awal.', 'info');
+                            renderApp();
+                        }
+                    }),
+                    el('button', {
+                        className: 'btn btn-amber',
+                        textContent: 'Sembunyikan Kontrol',
+                        onClick: function () {
+                            cfg.controlsHidden = true;
+                            saveStreamConfig();
+                            renderApp();
+                        }
+                    }),
+                    (!state.urlLockedLive && !state.previewLiveOnly)
+                        ? el('button', {
+                            className: 'btn btn-rose',
+                            textContent: 'Keluar',
+                            onClick: function () { switchView('public'); }
+                        })
+                        : null
+                ]);
+
+            const header = el('div', { className: 'stream-panel', style: { display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' } }, [
+                el('div', { style: { display: 'flex', alignItems: 'center', gap: '12px' } }, [
+                    el('span', { className: 'live-pill', style: { marginLeft: 0, background: '#e11d48', color: '#fff', border: 'none', fontSize: '12px', padding: '5px 12px' } }, [
+                        el('span', { className: 'live-dot', style: { background: '#fff' } }),
+                        'LIVE'
+                    ]),
+                    el('h2', { style: { margin: 0, fontSize: 'clamp(17px,2.4vw,26px)', fontWeight: 900 }, textContent: 'Quick Count • Pilwu Desa Sukaslamet 2029' })
+                ]),
+                el('div', { style: { display: 'flex', gap: '14px', fontWeight: 900, fontSize: '14px' } }, [
+                    el('span', { style: { color: '#34d399' }, textContent: 'TPS: ' + stats.submittedTps + ' / ' + stats.totalTps }),
+                    el('span', { style: { color: '#fbbf24' }, textContent: 'DATA MASUK: ' + dataPct.toFixed(1) + '%' })
+                ])
+            ]);
+
+            const barsStage = el('div', { className: 'stream-bars-stage ' + cfg.direction }, orderedCandidates.map(function (c) {
+                const votes = stats.candidateTotals[c.id] || 0;
+                const pct = stats.totalValid > 0 ? (votes / stats.totalValid) * 100 : 0;
+                const isLeader = stats.leaderId === c.id && votes > 0;
+                const barHeightPct = stats.totalValid > 0 ? Math.max(20, Math.round((votes / maxVotes) * 76)) : 20;
+                const avatarSize = Math.min(84, Math.max(48, state.data.photoSettings.size - 8));
+
+                return el('div', { className: 'stream-bar-col' }, [
+                    el('div', { className: 'stream-bar-head' }, [
+                        isLeader ? el('span', { className: 'leader-badge', style: { position: 'static', marginBottom: '2px' }, textContent: 'UNGGUL' }) : null,
+                        el('div', { className: 'stream-bar-pct', style: { color: isLeader ? '#fbbf24' : '#fff' }, textContent: pct.toFixed(2) + '%' }),
+                        el('div', { className: 'stream-bar-votes', textContent: fmtNum(votes) + ' Suara' })
+                    ]),
+                    el('div', {
+                        className: 'stream-bar-pill' + (isLeader ? ' leader' : ''),
+                        style: {
+                            height: barHeightPct + '%',
+                            background: 'linear-gradient(180deg, ' + c.color + ' 0%, rgba(15,23,42,0.88) 100%)'
+                        }
+                    }, [
+                        createAvatarElement(c, avatarSize),
+                        el('div', { className: 'stream-bar-name', textContent: c.name })
+                    ])
+                ]);
+            }));
+
+            const footer = el('div', { className: 'stream-panel', style: { marginBottom: 0, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-around', gap: '12px', fontWeight: 900, fontSize: '15px' } }, [
+                el('span', { textContent: 'TOTAL DPT: ' + fmtNum(stats.totalDpt) }),
+                el('span', { style: { color: '#34d399' }, textContent: 'SUARA SAH: ' + fmtNum(stats.totalValid) }),
+                el('span', { style: { color: '#fb7185' }, textContent: 'TIDAK SAH: ' + fmtNum(stats.totalInvalid) }),
+                el('span', { style: { color: '#fbbf24' }, textContent: 'PARTISIPASI: ' + stats.participationPct.toFixed(1) + '%' })
+            ]);
+
+            return el('section', { className: 'stream-root ' + themeClass }, [
+                exitPreviewBtn,
+                controls,
+                header,
+                barsStage,
+                footer
+            ]);
+        }
+
+        function saveDraft() {
+            ensureAdminDraft();
+            state.data.tpsList = cloneTpsList(state.adminDraft);
+            state.isDirty = false;
+            persistData(state.data, true);
+            showToast('Semua hasil input suara 18 TPS berhasil disimpan.', 'success');
+            renderApp();
+        }
+
+        function getLiveShareUrl() {
+            try {
+                const base = window.location.href.split('#')[0].split('?')[0];
+                return base + '?view=live';
+            } catch (err) {
+                return 'https://alamat-web-anda.com/?view=live';
+            }
+        }
+
+        function renderAdminView() {
+            if (!state.adminLoggedIn) {
+                const pinInput = el('input', {
+                    type: 'password',
+                    maxlength: '8',
+                    placeholder: '••••',
+                    className: 'input-text',
+                    style: { width: '100%', textAlign: 'center', fontSize: '22px', letterSpacing: '0.45em', fontWeight: 800, marginBottom: '12px' }
+                });
+                return el('div', { className: 'card', style: { maxWidth: '420px', margin: '32px auto', padding: '28px', textAlign: 'center' } }, [
+                    el('h2', { style: { margin: '0 0 6px', fontSize: '22px', fontWeight: 900 }, textContent: 'Akses Panel Admin' }),
+                    el('p', { style: { margin: '0 0 18px', fontSize: '13px', color: '#64748b' }, textContent: 'Masukkan PIN administrator (default: 1234).' }),
+                    el('form', {
+                        onSubmit: function (e) {
+                            e.preventDefault();
+                            if ((pinInput.value || '').trim() === getPin()) {
+                                state.adminLoggedIn = true;
+                                ensureAdminDraft();
+                                showToast('Berhasil masuk ke Panel Admin.', 'success');
+                                renderApp();
+                            } else {
+                                showToast('PIN salah! Silakan coba lagi.', 'error');
+                            }
+                        }
+                    }, [
+                        pinInput,
+                        el('button', { type: 'submit', className: 'btn btn-indigo', style: { width: '100%' }, textContent: 'Masuk Panel Admin' })
+                    ])
+                ]);
+            }
+
+            ensureAdminDraft();
+            const cands = state.data.candidates;
+            const draftStats = computeStats(state.adminDraft, cands);
+
+            // Photo size & shape global controls
+            const shapeSel = el('select', { className: 'select-box' }, [
+                el('option', { value: 'rounded', textContent: 'Rounded Square' }),
+                el('option', { value: 'circle', textContent: 'Lingkaran' })
+            ]);
+            shapeSel.value = state.data.photoSettings.shape;
+            shapeSel.addEventListener('change', function (e) {
+                state.data.photoSettings.shape = e.target.value;
+                persistData(state.data, true);
+                renderApp();
+            });
+
+            const photoCard = el('div', { className: 'card', style: { padding: '18px', marginBottom: '18px' } }, [
+                el('div', { style: { display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' } }, [
+                    el('div', {}, [
+                        el('h3', { style: { margin: 0, fontSize: '16px', fontWeight: 800 }, textContent: 'Ukuran & Frame Foto Calon Global' }),
+                        el('p', { style: { margin: '3px 0 0', fontSize: '12px', color: '#64748b' }, textContent: 'Ukuran aktif: ' + state.data.photoSettings.size + 'px' })
+                    ]),
+                    el('div', { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' } }, [
+                        PHOTO_PRESETS.map(function (p) {
+                            return el('button', {
+                                className: 'btn ' + (state.data.photoSettings.size === p.size ? 'btn-indigo' : 'btn-light'),
+                                textContent: p.label + ' (' + p.size + 'px)',
+                                onClick: function () {
+                                    state.data.photoSettings.size = p.size;
+                                    persistData(state.data, true);
+                                    renderApp();
+                                }
+                            });
+                        }),
+                        el('input', {
+                            type: 'range',
+                            min: '48',
+                            max: '140',
+                            value: state.data.photoSettings.size,
+                            onInput: function (e) {
+                                state.data.photoSettings.size = Number(e.target.value) || 76;
+                                persistData(state.data, true);
+                                renderApp();
+                            }
+                        }),
+                        shapeSel
+                    ].flat())
+                ])
+            ]);
+
+            // Candidate editor + PIN
+            const newPinInput = el('input', { type: 'password', minlength: '4', maxlength: '8', placeholder: 'PIN Baru (min. 4 digit)', className: 'input-text' });
+            const candAndPin = el('div', { className: 'admin-grid' }, [
+                el('div', { className: 'card', style: { padding: '18px' } }, [
+                    el('div', { className: 'toolbar' }, [
+                        el('h3', { style: { margin: 0, fontSize: '16px', fontWeight: 800 }, textContent: 'Kelola Calon & Foto' }),
+                        el('button', {
+                            className: 'btn btn-emerald',
+                            textContent: '+ Tambah Calon',
+                            onClick: function () {
+                                const nextId = cands.reduce(function (m, c) { return Math.max(m, Number(c.id) || 0); }, 0) + 1;
+                                const nextNum = String(cands.length + 1).padStart(2, '0');
+                                const palette = ['#7c3aed', '#e11d48', '#0891b2', '#65a30d'];
+                                state.data.candidates.push({
+                                    id: nextId,
+                                    number: nextNum,
+                                    name: 'Calon Baru ' + nextNum,
+                                    color: palette[cands.length % palette.length],
+                                    photo: ''
+                                });
+                                state.adminDraft.forEach(function (t) { t.votes[nextId] = 0; });
+                                state.data.tpsList.forEach(function (t) { t.votes[nextId] = 0; });
+                                persistData(state.data, true);
+                                renderApp();
+                            }
+                        })
+                    ]),
+                    el('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, cands.map(function (c) {
+                        const fileInput = el('input', {
+                            type: 'file',
+                            accept: 'image/jpeg,image/png,image/webp',
+                            style: { display: 'none' },
+                            onChange: function (e) {
+                                if (e.target.files && e.target.files[0]) compressPhotoFile(e.target.files[0], c.id);
+                            }
+                        });
+                        return el('div', { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', padding: '10px', borderRadius: '14px', background: '#f8fafc', border: '1px solid #e2e8f0' } }, [
+                            createAvatarElement(c, 52),
+                            el('input', {
+                                className: 'input-text',
+                                style: { width: '62px', textAlign: 'center', fontWeight: 900 },
+                                value: c.number,
+                                onChange: function (e) { c.number = e.target.value.trim() || c.number; persistData(state.data, true); renderApp(); }
+                            }),
+                            el('input', {
+                                className: 'input-text',
+                                style: { flex: '1', minWidth: '140px', fontWeight: 700 },
+                                value: c.name,
+                                onChange: function (e) { c.name = e.target.value.trim() || c.name; persistData(state.data, true); renderApp(); }
+                            }),
+                            el('input', {
+                                type: 'color',
+                                value: c.color,
+                                style: { width: '40px', height: '36px', border: '1px solid #cbd5e1', borderRadius: '8px', background: '#fff' },
+                                onChange: function (e) { c.color = e.target.value; persistData(state.data, true); renderApp(); }
+                            }),
+                            fileInput,
+                            el('button', { className: 'btn btn-indigo', textContent: 'Foto', onClick: function () { fileInput.click(); } }),
+                            c.photo ? el('button', {
+                                className: 'btn btn-light',
+                                textContent: 'Hapus Foto',
+                                onClick: function () { c.photo = ''; persistData(state.data, true); renderApp(); }
+                            }) : null,
+                            cands.length > 2 ? el('button', {
+                                className: 'btn btn-rose',
+                                textContent: 'Hapus',
+                                onClick: function () {
+                                    requestConfirm('Hapus Calon', 'Hapus ' + c.name + ' beserta suaranya?', function () {
+                                        state.data.candidates = state.data.candidates.filter(function (x) { return x.id !== c.id; });
+                                        state.adminDraft.forEach(function (t) { delete t.votes[c.id]; });
+                                        state.data.tpsList.forEach(function (t) { delete t.votes[c.id]; });
+                                        persistData(state.data, true);
+                                        renderApp();
+                                    });
+                                }
+                            }) : null
+                        ]);
+                    }))
+                ]),
+                el('div', { className: 'card', style: { padding: '18px' } }, [
+                    el('h3', { style: { margin: '0 0 8px', fontSize: '16px', fontWeight: 800 }, textContent: 'Ubah PIN Admin' }),
+                    el('p', { style: { margin: '0 0 12px', fontSize: '12px', color: '#64748b' }, textContent: 'PIN default adalah 1234. Simpan PIN baru untuk keamanan panel input.' }),
+                    el('form', {
+                        style: { display: 'flex', flexDirection: 'column', gap: '10px' },
+                        onSubmit: function (e) {
+                            e.preventDefault();
+                            const val = (newPinInput.value || '').trim();
+                            if (val.length < 4) return showToast('PIN minimal 4 karakter.', 'error');
+                            safeSet(PIN_KEY, val);
+                            newPinInput.value = '';
+                            showToast('PIN Admin berhasil diperbarui.', 'success');
+                        }
+                    }, [
+                        newPinInput,
+                        el('button', { type: 'submit', className: 'btn btn-dark', textContent: 'Simpan PIN Baru' })
+                    ])
+                ])
+            ]);
+
+            // Google Sites & Share Link Live Streaming
+            const liveUrl = getLiveShareUrl();
+            const liveIframeCode = '<iframe src="' + liveUrl + '" width="100%" height="620" style="border:0;border-radius:14px;overflow:hidden;" allowfullscreen></iframe>';
+            const shareCard = el('div', { className: 'card', style: { padding: '18px', marginBottom: '18px' } }, [
+                el('h3', { style: { margin: '0 0 6px', fontSize: '16px', fontWeight: 800 }, textContent: 'Publikasi Google Sites & Share Link Live Streaming' }),
+                el('p', { style: { margin: '0 0 12px', fontSize: '12px', color: '#64748b' }, textContent: 'Gunakan URL dengan parameter ?view=live agar penonton hanya melihat papan Live Streaming tanpa menu Admin.' }),
+                el('input', {
+                    className: 'input-text',
+                    style: { width: '100%', fontFamily: 'monospace', marginBottom: '12px', background: '#f8fafc' },
+                    readonly: 'readonly',
+                    value: liveUrl
+                }),
+                el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' } }, [
+                    el('button', {
+                        className: 'btn btn-indigo',
+                        textContent: 'Salin Link Live Only',
+                        onClick: function () { copyText(liveUrl, 'Link Live Streaming (?view=live) disalin.'); }
+                    }),
+                    el('button', {
+                        className: 'btn btn-emerald',
+                        textContent: 'Salin Kode Embed Live Only (iframe)',
+                        onClick: function () { copyText(liveIframeCode, 'Kode iframe Live Only disalin.'); }
+                    }),
+                    el('button', {
+                        className: 'btn btn-dark',
+                        textContent: 'Salin Kode Embed Lengkap',
+                        onClick: function () { copyText('<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'Kode HTML lengkap disalin.'); }
+                    }),
+                    el('button', {
+                        className: 'btn btn-amber',
+                        textContent: 'Preview Mode Live Only',
+                        onClick: function () {
+                            state.previewLiveOnly = true;
+                            state.view = 'stream';
+                            renderApp();
+                        }
+                    })
+                ]),
+                el('div', { className: 'guide-box' }, [
+                    el('strong', { textContent: 'Parameter URL Tambahan:' }),
+                    el('ol', {}, [
+                        el('li', { textContent: '?view=live — mengunci tampilan hanya ke papan Live Streaming.' }),
+                        el('li', { textContent: '?view=live&theme=chroma — latar hijau (#00FF00) untuk OBS Studio.' }),
+                        el('li', { textContent: '?view=live&theme=transparent&dir=ltr — latar transparan, arah kiri ke kanan.' })
+                    ])
+                ])
+            ]);
+
+            function makeSaveBar() {
+                return el('div', { className: 'save-bar' + (state.isDirty ? ' dirty' : '') }, [
+                    el('div', { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' } }, [
+                        el('span', {
+                            className: 'status-pill ' + (state.isDirty ? 'status-pending' : 'status-done'),
+                            textContent: state.isDirty ? 'Belum Disimpan' : 'Tersimpan'
+                        }),
+                        el('span', { style: { fontSize: '12px', color: '#475569', fontWeight: 600 }, textContent: 'Terakhir disimpan: ' + fmtDate(state.data.lastUpdated) }),
+                        draftStats.overVoteTps > 0 ? el('span', {
+                            className: 'status-pill status-warn',
+                            textContent: draftStats.overVoteTps + ' TPS melebihi DPT'
+                        }) : null
+                    ]),
+                    el('button', {
+                        className: 'btn btn-emerald',
+                        textContent: 'Simpan Hasil Input Suara',
+                        onClick: saveDraft
+                    })
+                ]);
+            }
+
+            const tpsRows = state.adminDraft.map(function (tps, idx) {
+                const rowValid = cands.reduce(function (s, c) { return s + (Number(tps.votes[c.id]) || 0); }, 0);
+                const rowTotal = rowValid + (Number(tps.invalid) || 0);
+                const done = rowTotal > 0;
+                const over = done && tps.dpt > 0 && rowTotal > tps.dpt;
+                function markDirty() { state.isDirty = true; renderApp(); }
+
+                return el('tr', {}, [
+                    el('td', { style: { fontWeight: 800 }, textContent: tps.name }),
+                    el('td', { className: 'num-center' }, [
+                        el('input', {
+                            type: 'number', min: '0', className: 'input-num', value: tps.dpt,
+                            onChange: function (e) { tps.dpt = Math.max(0, Number(e.target.value) || 0); markDirty(); }
+                        })
+                    ]),
+                    cands.map(function (c) {
+                        return el('td', { className: 'num-center' }, [
+                            el('input', {
+                                type: 'number', min: '0', className: 'input-num', value: tps.votes[c.id] || 0,
+                                onChange: function (e) { tps.votes[c.id] = Math.max(0, Number(e.target.value) || 0); markDirty(); }
+                            })
+                        ]);
+                    }),
+                    el('td', { className: 'num-center' }, [
+                        el('input', {
+                            type: 'number', min: '0', className: 'input-num',
+                            style: { borderColor: '#fecdd3', color: '#be123c' },
+                            value: tps.invalid || 0,
+                            onChange: function (e) { tps.invalid = Math.max(0, Number(e.target.value) || 0); markDirty(); }
+                        })
+                    ]),
+                    el('td', { className: 'num-center' }, [
+                        el('span', {
+                            className: 'status-pill ' + (over ? 'status-warn' : (done ? 'status-done' : 'status-pending')),
+                            textContent: over ? 'Over DPT' : (done ? 'Selesai' : 'Belum')
+                        })
+                    ]),
+                    el('td', { className: 'num-center' }, [
+                        el('button', {
+                            className: 'btn btn-light',
+                            style: { padding: '5px 10px', fontSize: '12px' },
+                            textContent: 'Kosongkan',
+                            onClick: function () {
+                                state.adminDraft[idx].dpt = 0;
+                                cands.forEach(function (c) { state.adminDraft[idx].votes[c.id] = 0; });
+                                state.adminDraft[idx].invalid = 0;
+                                markDirty();
+                            }
+                        })
+                    ])
+                ].flat());
+            });
+
+            return el('div', {}, [
+                el('div', { className: 'card', style: { padding: '18px', marginBottom: '18px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' } }, [
+                    el('div', {}, [
+                        el('h2', { style: { margin: 0, fontSize: '22px', fontWeight: 900 }, textContent: 'Panel Input & Manajemen 18 TPS' }),
+                        el('p', { style: { margin: '4px 0 0', fontSize: '13px', color: '#64748b' }, textContent: 'Input DPT manual, suara sah, dan tidak sah lalu klik Simpan Hasil Input Suara.' })
+                    ]),
+                    el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '8px' } }, [
+                        el('button', {
+                            className: 'btn btn-indigo',
+                            textContent: 'Isi Data Contoh',
+                            onClick: function () {
+                                requestConfirm('Isi Data Contoh', 'Isi simulasi suara acak pada 15 dari 18 TPS?', function () {
+                                    const sim = createEmptyTps(cands).map(function (tps, i) {
+                                        const dpt = 360 + Math.floor(Math.random() * 160);
+                                        tps.dpt = dpt;
+                                        if (i < 15) {
+                                            let rem = Math.floor(dpt * (0.72 + Math.random() * 0.14));
+                                            cands.forEach(function (c, idx) {
+                                                if (idx === cands.length - 1) tps.votes[c.id] = Math.max(0, rem);
+                                                else {
+                                                    const v = Math.min(rem, Math.floor(rem * (0.25 + Math.random() * 0.35)));
+                                                    tps.votes[c.id] = v;
+                                                    rem -= v;
+                                                }
+                                            });
+                                            tps.invalid = 4 + Math.floor(Math.random() * 12);
+                                        }
+                                        return tps;
+                                    });
+                                    state.adminDraft = cloneTpsList(sim);
+                                    state.data.tpsList = sim;
+                                    state.isDirty = false;
+                                    persistData(state.data, true);
+                                    showToast('Data contoh 18 TPS berhasil dimuat.', 'success');
+                                    renderApp();
+                                });
+                            }
+                        }),
+                        el('button', {
+                            className: 'btn btn-rose',
+                            textContent: 'Reset Data',
+                            onClick: function () {
+                                requestConfirm('Reset Semua Data', 'Kosongkan seluruh DPT dan suara pada 18 TPS?', function () {
+                                    const empty = createEmptyTps(cands);
+                                    state.adminDraft = cloneTpsList(empty);
+                                    state.data.tpsList = empty;
+                                    state.isDirty = false;
+                                    persistData(state.data, true);
+                                    showToast('Seluruh data 18 TPS berhasil direset.', 'info');
+                                    renderApp();
+                                });
+                            }
+                        }),
+                        el('button', {
+                            className: 'btn btn-light',
+                            textContent: 'Keluar Admin',
+                            onClick: function () { state.adminLoggedIn = false; renderApp(); }
+                        })
+                    ])
+                ]),
+                photoCard,
+                candAndPin,
+                shareCard,
+                el('div', { className: 'card', style: { padding: '18px', display: 'flex', flexDirection: 'column', gap: '14px' } }, [
+                    makeSaveBar(),
+                    el('div', { className: 'table-wrap' }, [
+                        el('table', {}, [
+                            el('thead', {}, [
+                                el('tr', {}, [
+                                    el('th', { textContent: 'TPS' }),
+                                    el('th', { className: 'num-center', textContent: 'DPT' }),
+                                    cands.map(function (c) {
+                                        return el('th', { className: 'num-center', style: { borderBottom: '3px solid ' + c.color }, textContent: 'No. ' + c.number });
+                                    }),
+                                    el('th', { className: 'num-center', textContent: 'Tdk Sah' }),
+                                    el('th', { className: 'num-center', textContent: 'Status' }),
+                                    el('th', { className: 'num-center', textContent: 'Aksi' })
+                                ].flat())
+                            ]),
+                            el('tbody', {}, tpsRows)
+                        ])
+                    ]),
+                    makeSaveBar()
+                ])
+            ]);
+        }
+
+        function exportCsv() {
+            const cands = state.data.candidates;
+            const headers = ['TPS', 'DPT'].concat(
+                cands.map(function (c) { return 'No.' + c.number + ' ' + c.name; }),
+                ['Sah', 'Tidak Sah', 'Total', 'Status']
+            );
+            const lines = state.data.tpsList.map(function (tps) {
+                const done = isTpsSubmitted(tps, cands);
+                const sah = cands.reduce(function (s, c) { return s + (Number(tps.votes[c.id]) || 0); }, 0);
+                const inv = Number(tps.invalid) || 0;
+                const tot = sah + inv;
+                return ['"' + tps.name + '"', tps.dpt].concat(
+                    cands.map(function (c) { return done ? (Number(tps.votes[c.id]) || 0) : 0; }),
+                    [done ? sah : 0, done ? inv : 0, done ? tot : 0, done ? 'Selesai' : 'Belum']
+                ).join(',');
+            });
+            const blob = new Blob([headers.join(',') + '\n' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Quick_Count_Pilwu_Sukaslamet_2029_18TPS.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('CSV rekapitulasi 18 TPS berhasil diunduh.', 'success');
+        }
+
+        function switchView(nextView) {
+            state.previewLiveOnly = false;
+            state.view = nextView;
+            renderApp();
+        }
+
+        function toggleFullscreen() {
+            try {
+                if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen().catch(function () {});
+                } else if (document.exitFullscreen) {
+                    document.exitFullscreen().catch(function () {});
+                }
+            } catch (err) {}
+        }
+
+        function renderOverlays() {
+            document.querySelectorAll('.toast-stack, .modal-backdrop').forEach(function (n) { n.remove(); });
+            if (state.toasts.length) {
+                const stack = el('div', { className: 'toast-stack' }, state.toasts.map(function (t) {
+                    return el('div', { className: 'toast', style: { backgroundColor: t.color }, textContent: t.message });
+                }));
+                document.body.appendChild(stack);
+            }
+            if (state.confirmState) {
+                const cs = state.confirmState;
+                const modal = el('div', { className: 'modal-backdrop' }, [
+                    el('div', { className: 'modal-box' }, [
+                        el('h3', { style: { margin: '0 0 8px', fontSize: '18px', fontWeight: 900 }, textContent: cs.title }),
+                        el('p', { style: { margin: '0 0 20px', fontSize: '14px', color: '#475569', lineHeight: '1.5' }, textContent: cs.message }),
+                        el('div', { style: { display: 'flex', justifyContent: 'flex-end', gap: '10px' } }, [
+                            el('button', {
+                                className: 'btn btn-light',
+                                textContent: 'Batal',
+                                onClick: function () { state.confirmState = null; renderOverlays(); }
+                            }),
+                            el('button', {
+                                className: 'btn btn-rose',
+                                textContent: 'Ya, Lanjutkan',
+                                onClick: function () {
+                                    state.confirmState = null;
+                                    renderOverlays();
+                                    cs.onConfirm();
+                                }
+                            })
+                        ])
+                    ])
+                ]);
+                document.body.appendChild(modal);
+            }
+        }
+
+        function renderApp() {
+            const root = document.getElementById('app');
+            if (!root) return;
+            root.innerHTML = '';
+
+            if (state.view === 'stream' || state.urlLockedLive) {
+                root.appendChild(renderStreamView());
+            } else {
+                root.appendChild(renderTopbar());
+                let content;
+                if (state.view === 'recap') content = renderRecapView();
+                else if (state.view === 'admin') content = renderAdminView();
+                else content = renderPublicView();
+
+                root.appendChild(el('main', { className: 'shell main-area' }, [content]));
+                root.appendChild(el('footer', {
+                    className: 'no-print',
+                    style: { borderTop: '1px solid #e2e8f0', background: '#fff', padding: '16px 0', fontSize: '12px', color: '#64748b' }
+                }, [
+                    el('div', { className: 'shell', style: { display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px' } }, [
+                        el('span', { textContent: '© 2029 Panitia Pemilihan Kuwu Desa Sukaslamet' }),
+                        el('span', { textContent: '18 TPS • Self-Contained HTML5 • localStorage & BroadcastChannel' })
+                    ])
+                ]));
+            }
+            renderOverlays();
+        }
+
+        window.addEventListener('storage', function (e) {
+            if (e.key === STORAGE_KEY) {
+                state.data = loadData();
+                if (!state.isDirty) state.adminDraft = cloneTpsList(state.data.tpsList);
+                renderApp();
+            }
+        });
+
+        if (broadcast) {
+            broadcast.onmessage = function (ev) {
+                if (ev.data && ev.data.type === 'DATA_UPDATED') {
+                    state.data = loadData();
+                    if (!state.isDirty) state.adminDraft = cloneTpsList(state.data.tpsList);
+                    renderApp();
+                }
+            };
+        }
+
+        window.addEventListener('resize', function () {
+            if (state.view === 'public') renderApp();
+        });
+
+        renderApp();
+    })();
+    </script>
+</body>
+</html>
